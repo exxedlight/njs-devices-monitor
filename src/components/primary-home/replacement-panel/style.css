@@ -1,0 +1,29 @@
+.replacements{
+    background-color: red;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+
+    background: linear-gradient(to top right, rgb(14, 50, 54), rgb(34, 66, 84));
+    position: absolute;
+    min-width: 300px;
+    width: 30%;
+    min-height: 400px;
+    height: 50%;
+    border-radius: 10px;
+    padding: 15px;
+    border: 2px dashed rgb(38, 133, 157);
+    clip-path: xywh(0 0 100% 100% round 10% 0);
+
+    & *{ color: white; }
+
+    .history{
+        height: 90%;
+        padding: 10px;
+        overflow-y: auto;
+
+        .history-row{
+            width: 100%;
+        }
+    }
+}

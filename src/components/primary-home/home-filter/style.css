@@ -1,0 +1,88 @@
+.devices-filter::before{
+    content: '';
+    background: linear-gradient(to right, rgb(79, 122, 147), transparent);
+    clip-path: xywh(0 0 100% 40px round 20% 0);
+    height: 40px;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+.devices-filter{
+    height: 40px;
+    padding: 0 60px;
+    padding-bottom: 2px;
+    margin-left: 20px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    position: relative;
+    z-index: 2;
+
+    & *{
+        user-select: none;
+    }
+
+    .filter-variant{
+        width: 150px;
+        margin-top: 5px;
+        margin-right: 20px;
+
+        .header-label{
+            color: #ffff;
+            text-shadow: 1px 1px 2px black;
+            width: 100%;
+            font-weight: 700;
+            font-size: 16px;
+            text-align: left;
+            background-color: rgb(133, 180, 194);
+            padding: 3px 5px;
+            border-radius: 5px;
+            
+            span{
+                font-family: var(--nerd-symbols);
+                padding: 0 5px;
+            }
+
+            &:hover{
+                transform: scale(1.1);
+                cursor: pointer;
+                span {padding: 0 10px;}
+            }
+        }
+    }
+
+    .filter-pop-up{
+        position: absolute;
+        top: 45px;
+        left: 0;
+        z-index: 99999;
+        background-color: rgba(37, 63, 81, 0.95);
+        width: 400px;
+        height: max-content;
+        padding: 10px;
+        border-radius: 10px;
+        transition: all 3s ease;
+
+        label{background-color: transparent;color: #fff;font-size: 16px;margin-bottom: 2px;}
+        input{font-size: 18px;}
+        .filter-row{display: flex;flex-direction: row;justify-content: space-between;width: 100%;}
+    }
+}
+
+.room-label {position: relative;}
+.room-select{
+    display: flex;
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    min-width: 150px;
+    height: 100%;
+    border-radius: 8px;
+    text-align: center;
+    background-color: rgb(38, 142, 130);
+    border: 1px solid #fff;
+    color: #fff;
+
+    option {background-color: black;}
+}

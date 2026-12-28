@@ -1,0 +1,163 @@
+.settings-wrapper{
+    height: 100%;
+    position: relative;
+}
+.toast-box{
+    background-color: rgb(2, 77, 83);
+    width: 300px;
+    height: 100px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid cyan;
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.rooms-box{
+    width: 60%;
+    height: 100%;
+    border-radius: 30px;
+    padding: 20px;
+    border: 2px solid silver;
+    background-color: rgba(16, 103, 125, .3);
+    
+    & *{color: white;}
+    h2{ font-size: 28px; }
+    .save-changes-btn{
+        width: 200px;
+        align-self: flex-end;
+        border-radius: 10px;
+        border-color: silver;
+        font-size: 18px;
+        background-color: transparent;
+        &:hover{scale: 1.1;background-color: rgba(9, 32, 69, 0.3);cursor: pointer;border-color: aqua;color:aqua}
+    }
+    .existed-rooms{
+        margin: 10px 0;
+        overflow-y: auto;
+        background: linear-gradient(to top, rgba(0,0,0,.5), transparent);
+        border-radius: 10px;
+        padding: 10px;
+        height: 100%;
+
+        .room-row{
+            width: 100%;
+            margin: 3px 0;
+            input,button{
+                background-color: transparent;
+            }
+            input{ 
+                width: 95%;
+                height: 40px;
+                border: 1px solid silver; 
+                border-radius: 10px; 
+                padding-left: 10px; 
+                outline: none; 
+                border-right: none; 
+                font-size: 16px; 
+            }
+            button{ 
+                margin-left: 10px;
+                width: 50px;
+                height: 50px; 
+                border: none;
+                img{
+                    width: 90%;
+                    height: auto;
+                    filter: invert(1);
+                    object-fit: contain;
+                }
+                &:hover{
+                    cursor: pointer;
+                    img{
+                        scale: .9;
+                        filter: invert(.7);
+                        border-radius: 100%;
+                        box-shadow: 0 0 5px red;
+                    }
+                }
+            }
+        }
+    }
+
+    .add-row{
+        height: 50px;
+        background-color: black;
+        padding: 5px 20px;
+        border-radius: 30px;
+        label{
+            width: 150px;
+        }
+        input{
+            background-color: transparent;
+            border-radius: 10px;
+            padding: 3px 10px;
+            text-align: left;
+            width: 90%;
+            height: 80%;
+            outline: none;
+            border-color: silver;
+            font-size: 16px;
+            border-left: none;
+            border-top: none;
+        }
+        button{
+            height: 80%;
+            width: 10%;
+            border-radius: 10px;
+            font-size: 20px;
+            border: none;
+            background-color: transparent;
+            &:hover{
+                font-weight: bold;
+                cursor: pointer;
+                text-shadow: 2px 2px 2px cyan;
+            }
+        }
+    }
+}
+
+.clear-box{
+    width: 40%;
+    max-width: 380px;
+    height: 100%;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    .settings-button{
+        background-color: rgb(16, 103, 125);
+        width: 100%;
+        margin: 5px 0;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        font-weight: bold;
+        border-radius: 15px;
+        padding: 5px 10px;
+        border: 2px solid silver;
+        color: white;
+        
+        img{
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            padding: 3px;
+            margin-right: 10px;
+            filter: invert(1);
+        }
+        label{ font-size: 16px; }
+
+        &:hover{
+            cursor: pointer;
+            & *{ cursor: pointer; } 
+            img{ width: 60px; height: 60px; }
+            label{ font-size: 20px; }
+        }
+    }
+}

@@ -1,0 +1,2965 @@
+﻿// All code from: /home/exxedlight/zDocs/_Done/njs-devices-monitor
+// ==========================================
+
+//biome.json
+{
+  "$schema": "https://biomejs.dev/schemas/2.2.0/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": ["**", "!node_modules", "!.next", "!dist", "!build"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true
+    },
+    "domains": {
+      "next": "recommended",
+      "react": "recommended"
+    }
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  }
+}
+
+
+//next-env.d.ts
+/// <reference types="next" />
+/// <reference types="next/image-types/global" />
+import "./.next/dev/types/routes.d.ts";
+
+// NOTE: This file should not be edited
+// see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
+
+
+//next.config.ts
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  /* config options here */
+  reactCompiler: true,
+};
+
+export default nextConfig;
+
+
+//package-lock.json
+{
+  "name": "njs-devices-monitor",
+  "version": "0.1.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "njs-devices-monitor",
+      "version": "0.1.0",
+      "dependencies": {
+        "mysql2": "^3.17.0",
+        "next": "16.1.6",
+        "react": "19.2.3",
+        "react-dom": "19.2.3"
+      },
+      "devDependencies": {
+        "@biomejs/biome": "2.2.0",
+        "@types/node": "^20",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "babel-plugin-react-compiler": "1.0.0",
+        "typescript": "^5"
+      }
+    },
+    "node_modules/@babel/helper-string-parser": {
+      "version": "7.27.1",
+      "resolved": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.27.1.tgz",
+      "integrity": "sha512-qMlSxKbpRlAridDExk92nSobyDdpPijUq2DW6oDnUqd0iOGxmQjyqhMIihI9+zv4LPyZdRje2cavWPbCbWm3eA==",
+      "devOptional": true,
+      "license": "MIT",
+      "engines": {
+        "node": ">=6.9.0"
+      }
+    },
+    "node_modules/@babel/helper-validator-identifier": {
+      "version": "7.28.5",
+      "resolved": "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.28.5.tgz",
+      "integrity": "sha512-qSs4ifwzKJSV39ucNjsvc6WVHs6b7S03sOh2OcHF9UHfVPqWWALUsNUVzhSBiItjRZoLHx7nIarVjqKVusUZ1Q==",
+      "devOptional": true,
+      "license": "MIT",
+      "engines": {
+        "node": ">=6.9.0"
+      }
+    },
+    "node_modules/@babel/types": {
+      "version": "7.29.0",
+      "resolved": "https://registry.npmjs.org/@babel/types/-/types-7.29.0.tgz",
+      "integrity": "sha512-LwdZHpScM4Qz8Xw2iKSzS+cfglZzJGvofQICy7W7v4caru4EaAmyUuO6BGrbyQ2mYV11W0U8j5mBhd14dd3B0A==",
+      "devOptional": true,
+      "license": "MIT",
+      "dependencies": {
+        "@babel/helper-string-parser": "^7.27.1",
+        "@babel/helper-validator-identifier": "^7.28.5"
+      },
+      "engines": {
+        "node": ">=6.9.0"
+      }
+    },
+    "node_modules/@biomejs/biome": {
+      "version": "2.2.0",
+      "resolved": "https://registry.npmjs.org/@biomejs/biome/-/biome-2.2.0.tgz",
+      "integrity": "sha512-3On3RSYLsX+n9KnoSgfoYlckYBoU6VRM22cw1gB4Y0OuUVSYd/O/2saOJMrA4HFfA1Ff0eacOvMN1yAAvHtzIw==",
+      "dev": true,
+      "license": "MIT OR Apache-2.0",
+      "bin": {
+        "biome": "bin/biome"
+      },
+      "engines": {
+        "node": ">=14.21.3"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/biome"
+      },
+      "optionalDependencies": {
+        "@biomejs/cli-darwin-arm64": "2.2.0",
+        "@biomejs/cli-darwin-x64": "2.2.0",
+        "@biomejs/cli-linux-arm64": "2.2.0",
+        "@biomejs/cli-linux-arm64-musl": "2.2.0",
+        "@biomejs/cli-linux-x64": "2.2.0",
+        "@biomejs/cli-linux-x64-musl": "2.2.0",
+        "@biomejs/cli-win32-arm64": "2.2.0",
+        "@biomejs/cli-win32-x64": "2.2.0"
+      }
+    },
+    "node_modules/@biomejs/cli-darwin-arm64": {
+      "version": "2.2.0",
+      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-arm64/-/cli-darwin-arm64-2.2.0.tgz",
+      "integrity": "sha512-zKbwUUh+9uFmWfS8IFxmVD6XwqFcENjZvEyfOxHs1epjdH3wyyMQG80FGDsmauPwS2r5kXdEM0v/+dTIA9FXAg==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT OR Apache-2.0",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">=14.21.3"
+      }
+    },
+    "node_modules/@biomejs/cli-darwin-x64": {
+      "version": "2.2.0",
+      "resolved": "https://registry.npmjs.org/@biomejs/cli-darwin-x64/-/cli-darwin-x64-2.2.0.tgz",
+      "integrity": "sha512-+OmT4dsX2eTfhD5crUOPw3RPhaR+SKVspvGVmSdZ9y9O/AgL8pla6T4hOn1q+VAFBHuHhsdxDRJgFCSC7RaMOw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT OR Apache-2.0",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">=14.21.3"
+      }
+    },
+    "node_modules/@biomejs/cli-linux-arm64": {
+      "version": "2.2.0",
+      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64/-/cli-linux-arm64-2.2.0.tgz",
+      "integrity": "sha512-6eoRdF2yW5FnW9Lpeivh7Mayhq0KDdaDMYOJnH9aT02KuSIX5V1HmWJCQQPwIQbhDh68Zrcpl8inRlTEan0SXw==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT OR Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=14.21.3"
+      }
+    },
+    "node_modules/@biomejs/cli-linux-arm64-musl": {
+      "version": "2.2.0",
+      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.2.0.tgz",
+      "integrity": "sha512-egKpOa+4FL9YO+SMUMLUvf543cprjevNc3CAgDNFLcjknuNMcZ0GLJYa3EGTCR2xIkIUJDVneBV3O9OcIlCEZQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT OR Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=14.21.3"
+      }
+    },
+    "node_modules/@biomejs/cli-linux-x64": {
+      "version": "2.2.0",
+      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-x64/-/cli-linux-x64-2.2.0.tgz",
+      "integrity": "sha512-5UmQx/OZAfJfi25zAnAGHUMuOd+LOsliIt119x2soA2gLggQYrVPA+2kMUxR6Mw5M1deUF/AWWP2qpxgH7Nyfw==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT OR Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=14.21.3"
+      }
+    },
+    "node_modules/@biomejs/cli-linux-x64-musl": {
+      "version": "2.2.0",
+      "resolved": "https://registry.npmjs.org/@biomejs/cli-linux-x64-musl/-/cli-linux-x64-musl-2.2.0.tgz",
+      "integrity": "sha512-I5J85yWwUWpgJyC1CcytNSGusu2p9HjDnOPAFG4Y515hwRD0jpR9sT9/T1cKHtuCvEQ/sBvx+6zhz9l9wEJGAg==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT OR Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">=14.21.3"
+      }
+    },
+    "node_modules/@biomejs/cli-win32-arm64": {
+      "version": "2.2.0",
+      "resolved": "https://registry.npmjs.org/@biomejs/cli-win32-arm64/-/cli-win32-arm64-2.2.0.tgz",
+      "integrity": "sha512-n9a1/f2CwIDmNMNkFs+JI0ZjFnMO0jdOyGNtihgUNFnlmd84yIYY2KMTBmMV58ZlVHjgmY5Y6E1hVTnSRieggA==",
+      "cpu": [
+        "arm64"
+      ],
+      "dev": true,
+      "license": "MIT OR Apache-2.0",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">=14.21.3"
+      }
+    },
+    "node_modules/@biomejs/cli-win32-x64": {
+      "version": "2.2.0",
+      "resolved": "https://registry.npmjs.org/@biomejs/cli-win32-x64/-/cli-win32-x64-2.2.0.tgz",
+      "integrity": "sha512-Nawu5nHjP/zPKTIryh2AavzTc/KEg4um/MxWdXW0A6P/RZOyIpa7+QSjeXwAwX/utJGaCoXRPWtF3m5U/bB3Ww==",
+      "cpu": [
+        "x64"
+      ],
+      "dev": true,
+      "license": "MIT OR Apache-2.0",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">=14.21.3"
+      }
+    },
+    "node_modules/@emnapi/runtime": {
+      "version": "1.8.1",
+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.8.1.tgz",
+      "integrity": "sha512-mehfKSMWjjNol8659Z8KxEMrdSJDDot5SXMq00dM8BN4o+CLNXQ0xH2V7EchNHV4RmbZLmmPdEaXZc5H2FXmDg==",
+      "license": "MIT",
+      "optional": true,
+      "dependencies": {
+        "tslib": "^2.4.0"
+      }
+    },
+    "node_modules/@img/colour": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/@img/colour/-/colour-1.0.0.tgz",
+      "integrity": "sha512-A5P/LfWGFSl6nsckYtjw9da+19jB8hkJ6ACTGcDfEJ0aE+l2n2El7dsVM7UVHZQ9s2lmYMWlrS21YLy2IR1LUw==",
+      "license": "MIT",
+      "optional": true,
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "node_modules/@img/sharp-darwin-arm64": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-arm64/-/sharp-darwin-arm64-0.34.5.tgz",
+      "integrity": "sha512-imtQ3WMJXbMY4fxb/Ndp6HBTNVtWCUI0WdobyheGf5+ad6xX8VIDO8u2xE4qc/fr08CKG/7dDseFtn6M6g/r3w==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      },
+      "optionalDependencies": {
+        "@img/sharp-libvips-darwin-arm64": "1.2.4"
+      }
+    },
+    "node_modules/@img/sharp-darwin-x64": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-darwin-x64/-/sharp-darwin-x64-0.34.5.tgz",
+      "integrity": "sha512-YNEFAF/4KQ/PeW0N+r+aVVsoIY0/qxxikF2SWdp+NRkmMB7y9LBZAVqQ4yhGCm/H3H270OSykqmQMKLBhBJDEw==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      },
+      "optionalDependencies": {
+        "@img/sharp-libvips-darwin-x64": "1.2.4"
+      }
+    },
+    "node_modules/@img/sharp-libvips-darwin-arm64": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-darwin-arm64/-/sharp-libvips-darwin-arm64-1.2.4.tgz",
+      "integrity": "sha512-zqjjo7RatFfFoP0MkQ51jfuFZBnVE2pRiaydKJ1G/rHZvnsrHAOcQALIi9sA5co5xenQdTugCvtb1cuf78Vf4g==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-libvips-darwin-x64": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-darwin-x64/-/sharp-libvips-darwin-x64-1.2.4.tgz",
+      "integrity": "sha512-1IOd5xfVhlGwX+zXv2N93k0yMONvUlANylbJw1eTah8K/Jtpi15KC+WSiaX/nBmbm2HxRM1gZ0nSdjSsrZbGKg==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-libvips-linux-arm": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm/-/sharp-libvips-linux-arm-1.2.4.tgz",
+      "integrity": "sha512-bFI7xcKFELdiNCVov8e44Ia4u2byA+l3XtsAj+Q8tfCwO6BQ8iDojYdvoPMqsKDkuoOo+X6HZA0s0q11ANMQ8A==",
+      "cpu": [
+        "arm"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-libvips-linux-arm64": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-arm64/-/sharp-libvips-linux-arm64-1.2.4.tgz",
+      "integrity": "sha512-excjX8DfsIcJ10x1Kzr4RcWe1edC9PquDRRPx3YVCvQv+U5p7Yin2s32ftzikXojb1PIFc/9Mt28/y+iRklkrw==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-libvips-linux-ppc64": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-ppc64/-/sharp-libvips-linux-ppc64-1.2.4.tgz",
+      "integrity": "sha512-FMuvGijLDYG6lW+b/UvyilUWu5Ayu+3r2d1S8notiGCIyYU/76eig1UfMmkZ7vwgOrzKzlQbFSuQfgm7GYUPpA==",
+      "cpu": [
+        "ppc64"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-libvips-linux-riscv64": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-riscv64/-/sharp-libvips-linux-riscv64-1.2.4.tgz",
+      "integrity": "sha512-oVDbcR4zUC0ce82teubSm+x6ETixtKZBh/qbREIOcI3cULzDyb18Sr/Wcyx7NRQeQzOiHTNbZFF1UwPS2scyGA==",
+      "cpu": [
+        "riscv64"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-libvips-linux-s390x": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-s390x/-/sharp-libvips-linux-s390x-1.2.4.tgz",
+      "integrity": "sha512-qmp9VrzgPgMoGZyPvrQHqk02uyjA0/QrTO26Tqk6l4ZV0MPWIW6LTkqOIov+J1yEu7MbFQaDpwdwJKhbJvuRxQ==",
+      "cpu": [
+        "s390x"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-libvips-linux-x64": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.2.4.tgz",
+      "integrity": "sha512-tJxiiLsmHc9Ax1bz3oaOYBURTXGIRDODBqhveVHonrHJ9/+k89qbLl0bcJns+e4t4rvaNBxaEZsFtSfAdquPrw==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-libvips-linuxmusl-arm64": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-arm64/-/sharp-libvips-linuxmusl-arm64-1.2.4.tgz",
+      "integrity": "sha512-FVQHuwx1IIuNow9QAbYUzJ+En8KcVm9Lk5+uGUQJHaZmMECZmOlix9HnH7n1TRkXMS0pGxIJokIVB9SuqZGGXw==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-libvips-linuxmusl-x64": {
+      "version": "1.2.4",
+      "resolved": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-x64/-/sharp-libvips-linuxmusl-x64-1.2.4.tgz",
+      "integrity": "sha512-+LpyBk7L44ZIXwz/VYfglaX/okxezESc6UxDSoyo2Ks6Jxc4Y7sGjpgU9s4PMgqgjj1gZCylTieNamqA1MF7Dg==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-linux-arm": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-arm/-/sharp-linux-arm-0.34.5.tgz",
+      "integrity": "sha512-9dLqsvwtg1uuXBGZKsxem9595+ujv0sJ6Vi8wcTANSFpwV/GONat5eCkzQo/1O6zRIkh0m/8+5BjrRr7jDUSZw==",
+      "cpu": [
+        "arm"
+      ],
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      },
+      "optionalDependencies": {
+        "@img/sharp-libvips-linux-arm": "1.2.4"
+      }
+    },
+    "node_modules/@img/sharp-linux-arm64": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-arm64/-/sharp-linux-arm64-0.34.5.tgz",
+      "integrity": "sha512-bKQzaJRY/bkPOXyKx5EVup7qkaojECG6NLYswgktOZjaXecSAeCWiZwwiFf3/Y+O1HrauiE3FVsGxFg8c24rZg==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      },
+      "optionalDependencies": {
+        "@img/sharp-libvips-linux-arm64": "1.2.4"
+      }
+    },
+    "node_modules/@img/sharp-linux-ppc64": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-ppc64/-/sharp-linux-ppc64-0.34.5.tgz",
+      "integrity": "sha512-7zznwNaqW6YtsfrGGDA6BRkISKAAE1Jo0QdpNYXNMHu2+0dTrPflTLNkpc8l7MUP5M16ZJcUvysVWWrMefZquA==",
+      "cpu": [
+        "ppc64"
+      ],
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      },
+      "optionalDependencies": {
+        "@img/sharp-libvips-linux-ppc64": "1.2.4"
+      }
+    },
+    "node_modules/@img/sharp-linux-riscv64": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-riscv64/-/sharp-linux-riscv64-0.34.5.tgz",
+      "integrity": "sha512-51gJuLPTKa7piYPaVs8GmByo7/U7/7TZOq+cnXJIHZKavIRHAP77e3N2HEl3dgiqdD/w0yUfiJnII77PuDDFdw==",
+      "cpu": [
+        "riscv64"
+      ],
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      },
+      "optionalDependencies": {
+        "@img/sharp-libvips-linux-riscv64": "1.2.4"
+      }
+    },
+    "node_modules/@img/sharp-linux-s390x": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-s390x/-/sharp-linux-s390x-0.34.5.tgz",
+      "integrity": "sha512-nQtCk0PdKfho3eC5MrbQoigJ2gd1CgddUMkabUj+rBevs8tZ2cULOx46E7oyX+04WGfABgIwmMC0VqieTiR4jg==",
+      "cpu": [
+        "s390x"
+      ],
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      },
+      "optionalDependencies": {
+        "@img/sharp-libvips-linux-s390x": "1.2.4"
+      }
+    },
+    "node_modules/@img/sharp-linux-x64": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linux-x64/-/sharp-linux-x64-0.34.5.tgz",
+      "integrity": "sha512-MEzd8HPKxVxVenwAa+JRPwEC7QFjoPWuS5NZnBt6B3pu7EG2Ge0id1oLHZpPJdn3OQK+BQDiw9zStiHBTJQQQQ==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      },
+      "optionalDependencies": {
+        "@img/sharp-libvips-linux-x64": "1.2.4"
+      }
+    },
+    "node_modules/@img/sharp-linuxmusl-arm64": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linuxmusl-arm64/-/sharp-linuxmusl-arm64-0.34.5.tgz",
+      "integrity": "sha512-fprJR6GtRsMt6Kyfq44IsChVZeGN97gTD331weR1ex1c1rypDEABN6Tm2xa1wE6lYb5DdEnk03NZPqA7Id21yg==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      },
+      "optionalDependencies": {
+        "@img/sharp-libvips-linuxmusl-arm64": "1.2.4"
+      }
+    },
+    "node_modules/@img/sharp-linuxmusl-x64": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-linuxmusl-x64/-/sharp-linuxmusl-x64-0.34.5.tgz",
+      "integrity": "sha512-Jg8wNT1MUzIvhBFxViqrEhWDGzqymo3sV7z7ZsaWbZNDLXRJZoRGrjulp60YYtV4wfY8VIKcWidjojlLcWrd8Q==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "Apache-2.0",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      },
+      "optionalDependencies": {
+        "@img/sharp-libvips-linuxmusl-x64": "1.2.4"
+      }
+    },
+    "node_modules/@img/sharp-wasm32": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-wasm32/-/sharp-wasm32-0.34.5.tgz",
+      "integrity": "sha512-OdWTEiVkY2PHwqkbBI8frFxQQFekHaSSkUIJkwzclWZe64O1X4UlUjqqqLaPbUpMOQk6FBu/HtlGXNblIs0huw==",
+      "cpu": [
+        "wasm32"
+      ],
+      "license": "Apache-2.0 AND LGPL-3.0-or-later AND MIT",
+      "optional": true,
+      "dependencies": {
+        "@emnapi/runtime": "^1.7.0"
+      },
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-win32-arm64": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-win32-arm64/-/sharp-win32-arm64-0.34.5.tgz",
+      "integrity": "sha512-WQ3AgWCWYSb2yt+IG8mnC6Jdk9Whs7O0gxphblsLvdhSpSTtmu69ZG1Gkb6NuvxsNACwiPV6cNSZNzt0KPsw7g==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-win32-ia32": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-win32-ia32/-/sharp-win32-ia32-0.34.5.tgz",
+      "integrity": "sha512-FV9m/7NmeCmSHDD5j4+4pNI8Cp3aW+JvLoXcTUo0IqyjSfAZJ8dIUmijx1qaJsIiU+Hosw6xM5KijAWRJCSgNg==",
+      "cpu": [
+        "ia32"
+      ],
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@img/sharp-win32-x64": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/@img/sharp-win32-x64/-/sharp-win32-x64-0.34.5.tgz",
+      "integrity": "sha512-+29YMsqY2/9eFEiW93eqWnuLcWcufowXewwSNIT6UwZdUUCrM3oFjMWH/Z6/TMmb4hlFenmfAVbpWeup2jryCw==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "Apache-2.0 AND LGPL-3.0-or-later",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      }
+    },
+    "node_modules/@next/env": {
+      "version": "16.1.6",
+      "resolved": "https://registry.npmjs.org/@next/env/-/env-16.1.6.tgz",
+      "integrity": "sha512-N1ySLuZjnAtN3kFnwhAwPvZah8RJxKasD7x1f8shFqhncnWZn4JMfg37diLNuoHsLAlrDfM3g4mawVdtAG8XLQ==",
+      "license": "MIT"
+    },
+    "node_modules/@next/swc-darwin-arm64": {
+      "version": "16.1.6",
+      "resolved": "https://registry.npmjs.org/@next/swc-darwin-arm64/-/swc-darwin-arm64-16.1.6.tgz",
+      "integrity": "sha512-wTzYulosJr/6nFnqGW7FrG3jfUUlEf8UjGA0/pyypJl42ExdVgC6xJgcXQ+V8QFn6niSG2Pb8+MIG1mZr2vczw==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">= 10"
+      }
+    },
+    "node_modules/@next/swc-darwin-x64": {
+      "version": "16.1.6",
+      "resolved": "https://registry.npmjs.org/@next/swc-darwin-x64/-/swc-darwin-x64-16.1.6.tgz",
+      "integrity": "sha512-BLFPYPDO+MNJsiDWbeVzqvYd4NyuRrEYVB5k2N3JfWncuHAy2IVwMAOlVQDFjj+krkWzhY2apvmekMkfQR0CUQ==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "darwin"
+      ],
+      "engines": {
+        "node": ">= 10"
+      }
+    },
+    "node_modules/@next/swc-linux-arm64-gnu": {
+      "version": "16.1.6",
+      "resolved": "https://registry.npmjs.org/@next/swc-linux-arm64-gnu/-/swc-linux-arm64-gnu-16.1.6.tgz",
+      "integrity": "sha512-OJYkCd5pj/QloBvoEcJ2XiMnlJkRv9idWA/j0ugSuA34gMT6f5b7vOiCQHVRpvStoZUknhl6/UxOXL4OwtdaBw==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 10"
+      }
+    },
+    "node_modules/@next/swc-linux-arm64-musl": {
+      "version": "16.1.6",
+      "resolved": "https://registry.npmjs.org/@next/swc-linux-arm64-musl/-/swc-linux-arm64-musl-16.1.6.tgz",
+      "integrity": "sha512-S4J2v+8tT3NIO9u2q+S0G5KdvNDjXfAv06OhfOzNDaBn5rw84DGXWndOEB7d5/x852A20sW1M56vhC/tRVbccQ==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 10"
+      }
+    },
+    "node_modules/@next/swc-linux-x64-gnu": {
+      "version": "16.1.6",
+      "resolved": "https://registry.npmjs.org/@next/swc-linux-x64-gnu/-/swc-linux-x64-gnu-16.1.6.tgz",
+      "integrity": "sha512-2eEBDkFlMMNQnkTyPBhQOAyn2qMxyG2eE7GPH2WIDGEpEILcBPI/jdSv4t6xupSP+ot/jkfrCShLAa7+ZUPcJQ==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 10"
+      }
+    },
+    "node_modules/@next/swc-linux-x64-musl": {
+      "version": "16.1.6",
+      "resolved": "https://registry.npmjs.org/@next/swc-linux-x64-musl/-/swc-linux-x64-musl-16.1.6.tgz",
+      "integrity": "sha512-oicJwRlyOoZXVlxmIMaTq7f8pN9QNbdes0q2FXfRsPhfCi8n8JmOZJm5oo1pwDaFbnnD421rVU409M3evFbIqg==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "linux"
+      ],
+      "engines": {
+        "node": ">= 10"
+      }
+    },
+    "node_modules/@next/swc-win32-arm64-msvc": {
+      "version": "16.1.6",
+      "resolved": "https://registry.npmjs.org/@next/swc-win32-arm64-msvc/-/swc-win32-arm64-msvc-16.1.6.tgz",
+      "integrity": "sha512-gQmm8izDTPgs+DCWH22kcDmuUp7NyiJgEl18bcr8irXA5N2m2O+JQIr6f3ct42GOs9c0h8QF3L5SzIxcYAAXXw==",
+      "cpu": [
+        "arm64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">= 10"
+      }
+    },
+    "node_modules/@next/swc-win32-x64-msvc": {
+      "version": "16.1.6",
+      "resolved": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.1.6.tgz",
+      "integrity": "sha512-NRfO39AIrzBnixKbjuo2YiYhB6o9d8v/ymU9m/Xk8cyVk+k7XylniXkHwjs4s70wedVffc6bQNbufk5v0xEm0A==",
+      "cpu": [
+        "x64"
+      ],
+      "license": "MIT",
+      "optional": true,
+      "os": [
+        "win32"
+      ],
+      "engines": {
+        "node": ">= 10"
+      }
+    },
+    "node_modules/@swc/helpers": {
+      "version": "0.5.15",
+      "resolved": "https://registry.npmjs.org/@swc/helpers/-/helpers-0.5.15.tgz",
+      "integrity": "sha512-JQ5TuMi45Owi4/BIMAJBoSQoOJu12oOk/gADqlcUL9JEdHB8vyjUSsxqeNXnmXHjYKMi2WcYtezGEEhqUI/E2g==",
+      "license": "Apache-2.0",
+      "dependencies": {
+        "tslib": "^2.8.0"
+      }
+    },
+    "node_modules/@types/node": {
+      "version": "20.19.33",
+      "resolved": "https://registry.npmjs.org/@types/node/-/node-20.19.33.tgz",
+      "integrity": "sha512-Rs1bVAIdBs5gbTIKza/tgpMuG1k3U/UMJLWecIMxNdJFDMzcM5LOiLVRYh3PilWEYDIeUDv7bpiHPLPsbydGcw==",
+      "dev": true,
+      "license": "MIT",
+      "dependencies": {
+        "undici-types": "~6.21.0"
+      }
+    },
+    "node_modules/@types/react": {
+      "version": "19.2.13",
+      "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.13.tgz",
+      "integrity": "sha512-KkiJeU6VbYbUOp5ITMIc7kBfqlYkKA5KhEHVrGMmUUMt7NeaZg65ojdPk+FtNrBAOXNVM5QM72jnADjM+XVRAQ==",
+      "dev": true,
+      "license": "MIT",
+      "dependencies": {
+        "csstype": "^3.2.2"
+      }
+    },
+    "node_modules/@types/react-dom": {
+      "version": "19.2.3",
+      "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+      "integrity": "sha512-jp2L/eY6fn+KgVVQAOqYItbF0VY/YApe5Mz2F0aykSO8gx31bYCZyvSeYxCHKvzHG5eZjc+zyaS5BrBWya2+kQ==",
+      "dev": true,
+      "license": "MIT",
+      "peerDependencies": {
+        "@types/react": "^19.2.0"
+      }
+    },
+    "node_modules/aws-ssl-profiles": {
+      "version": "1.1.2",
+      "resolved": "https://registry.npmjs.org/aws-ssl-profiles/-/aws-ssl-profiles-1.1.2.tgz",
+      "integrity": "sha512-NZKeq9AfyQvEeNlN0zSYAaWrmBffJh3IELMZfRpJVWgrpEbtEpnjvzqBPf+mxoI287JohRDoa+/nsfqqiZmF6g==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 6.0.0"
+      }
+    },
+    "node_modules/babel-plugin-react-compiler": {
+      "version": "1.0.0",
+      "resolved": "https://registry.npmjs.org/babel-plugin-react-compiler/-/babel-plugin-react-compiler-1.0.0.tgz",
+      "integrity": "sha512-Ixm8tFfoKKIPYdCCKYTsqv+Fd4IJ0DQqMyEimo+pxUOMUR9cVPlwTrFt9Avu+3cb6Zp3mAzl+t1MrG2fxxKsxw==",
+      "devOptional": true,
+      "license": "MIT",
+      "dependencies": {
+        "@babel/types": "^7.26.0"
+      }
+    },
+    "node_modules/baseline-browser-mapping": {
+      "version": "2.9.19",
+      "resolved": "https://registry.npmjs.org/baseline-browser-mapping/-/baseline-browser-mapping-2.9.19.tgz",
+      "integrity": "sha512-ipDqC8FrAl/76p2SSWKSI+H9tFwm7vYqXQrItCuiVPt26Km0jS+NzSsBWAaBusvSbQcfJG+JitdMm+wZAgTYqg==",
+      "license": "Apache-2.0",
+      "bin": {
+        "baseline-browser-mapping": "dist/cli.js"
+      }
+    },
+    "node_modules/caniuse-lite": {
+      "version": "1.0.30001769",
+      "resolved": "https://registry.npmjs.org/caniuse-lite/-/caniuse-lite-1.0.30001769.tgz",
+      "integrity": "sha512-BCfFL1sHijQlBGWBMuJyhZUhzo7wer5sVj9hqekB/7xn0Ypy+pER/edCYQm4exbXj4WiySGp40P8UuTh6w1srg==",
+      "funding": [
+        {
+          "type": "opencollective",
+          "url": "https://opencollective.com/browserslist"
+        },
+        {
+          "type": "tidelift",
+          "url": "https://tidelift.com/funding/github/npm/caniuse-lite"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/ai"
+        }
+      ],
+      "license": "CC-BY-4.0"
+    },
+    "node_modules/client-only": {
+      "version": "0.0.1",
+      "resolved": "https://registry.npmjs.org/client-only/-/client-only-0.0.1.tgz",
+      "integrity": "sha512-IV3Ou0jSMzZrd3pZ48nLkT9DA7Ag1pnPzaiQhpW7c3RbcqqzvzzVu+L8gfqMp/8IM2MQtSiqaCxrrcfu8I8rMA==",
+      "license": "MIT"
+    },
+    "node_modules/csstype": {
+      "version": "3.2.3",
+      "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz",
+      "integrity": "sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==",
+      "dev": true,
+      "license": "MIT"
+    },
+    "node_modules/denque": {
+      "version": "2.1.0",
+      "resolved": "https://registry.npmjs.org/denque/-/denque-2.1.0.tgz",
+      "integrity": "sha512-HVQE3AAb/pxF8fQAoiqpvg9i3evqug3hoiwakOyZAwJm+6vZehbkYXZ0l4JxS+I3QxM97v5aaRNhj8v5oBhekw==",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": ">=0.10"
+      }
+    },
+    "node_modules/detect-libc": {
+      "version": "2.1.2",
+      "resolved": "https://registry.npmjs.org/detect-libc/-/detect-libc-2.1.2.tgz",
+      "integrity": "sha512-Btj2BOOO83o3WyH59e8MgXsxEQVcarkUOpEYrubB0urwnN10yQ364rsiByU11nZlqWYZm05i/of7io4mzihBtQ==",
+      "license": "Apache-2.0",
+      "optional": true,
+      "engines": {
+        "node": ">=8"
+      }
+    },
+    "node_modules/generate-function": {
+      "version": "2.3.1",
+      "resolved": "https://registry.npmjs.org/generate-function/-/generate-function-2.3.1.tgz",
+      "integrity": "sha512-eeB5GfMNeevm/GRYq20ShmsaGcmI81kIX2K9XQx5miC8KdHaC6Jm0qQ8ZNeGOi7wYB8OsdxKs+Y2oVuTFuVwKQ==",
+      "license": "MIT",
+      "dependencies": {
+        "is-property": "^1.0.2"
+      }
+    },
+    "node_modules/iconv-lite": {
+      "version": "0.7.2",
+      "resolved": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.7.2.tgz",
+      "integrity": "sha512-im9DjEDQ55s9fL4EYzOAv0yMqmMBSZp6G0VvFyTMPKWxiSBHUj9NW/qqLmXUwXrrM7AvqSlTCfvqRb0cM8yYqw==",
+      "license": "MIT",
+      "dependencies": {
+        "safer-buffer": ">= 2.1.2 < 3.0.0"
+      },
+      "engines": {
+        "node": ">=0.10.0"
+      },
+      "funding": {
+        "type": "opencollective",
+        "url": "https://opencollective.com/express"
+      }
+    },
+    "node_modules/is-property": {
+      "version": "1.0.2",
+      "resolved": "https://registry.npmjs.org/is-property/-/is-property-1.0.2.tgz",
+      "integrity": "sha512-Ks/IoX00TtClbGQr4TWXemAnktAQvYB7HzcCxDGqEZU6oCmb2INHuOoKxbtR+HFkmYWBKv/dOZtGRiAjDhj92g==",
+      "license": "MIT"
+    },
+    "node_modules/long": {
+      "version": "5.3.2",
+      "resolved": "https://registry.npmjs.org/long/-/long-5.3.2.tgz",
+      "integrity": "sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==",
+      "license": "Apache-2.0"
+    },
+    "node_modules/lru.min": {
+      "version": "1.1.4",
+      "resolved": "https://registry.npmjs.org/lru.min/-/lru.min-1.1.4.tgz",
+      "integrity": "sha512-DqC6n3QQ77zdFpCMASA1a3Jlb64Hv2N2DciFGkO/4L9+q/IpIAuRlKOvCXabtRW6cQf8usbmM6BE/TOPysCdIA==",
+      "license": "MIT",
+      "engines": {
+        "bun": ">=1.0.0",
+        "deno": ">=1.30.0",
+        "node": ">=8.0.0"
+      },
+      "funding": {
+        "type": "github",
+        "url": "https://github.com/sponsors/wellwelwel"
+      }
+    },
+    "node_modules/mysql2": {
+      "version": "3.17.0",
+      "resolved": "https://registry.npmjs.org/mysql2/-/mysql2-3.17.0.tgz",
+      "integrity": "sha512-qF1KYPuytBGqAnMzaQ5/rW90iIqcjnrnnS7bvcJcdarJzlUTAiD9ZC0T7mwndacECseSQ6LcRbRvryXLp25m+g==",
+      "license": "MIT",
+      "dependencies": {
+        "aws-ssl-profiles": "^1.1.2",
+        "denque": "^2.1.0",
+        "generate-function": "^2.3.1",
+        "iconv-lite": "^0.7.2",
+        "long": "^5.3.2",
+        "lru.min": "^1.1.3",
+        "named-placeholders": "^1.1.6",
+        "seq-queue": "^0.0.5",
+        "sql-escaper": "^1.3.1"
+      },
+      "engines": {
+        "node": ">= 8.0"
+      }
+    },
+    "node_modules/named-placeholders": {
+      "version": "1.1.6",
+      "resolved": "https://registry.npmjs.org/named-placeholders/-/named-placeholders-1.1.6.tgz",
+      "integrity": "sha512-Tz09sEL2EEuv5fFowm419c1+a/jSMiBjI9gHxVLrVdbUkkNUUfjsVYs9pVZu5oCon/kmRh9TfLEObFtkVxmY0w==",
+      "license": "MIT",
+      "dependencies": {
+        "lru.min": "^1.1.0"
+      },
+      "engines": {
+        "node": ">=8.0.0"
+      }
+    },
+    "node_modules/nanoid": {
+      "version": "3.3.11",
+      "resolved": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.11.tgz",
+      "integrity": "sha512-N8SpfPUnUp1bK+PMYW8qSWdl9U+wwNWI4QKxOYDy9JAro3WMX7p2OeVRF9v+347pnakNevPmiHhNmZ2HbFA76w==",
+      "funding": [
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/ai"
+        }
+      ],
+      "license": "MIT",
+      "bin": {
+        "nanoid": "bin/nanoid.cjs"
+      },
+      "engines": {
+        "node": "^10 || ^12 || ^13.7 || ^14 || >=15.0.1"
+      }
+    },
+    "node_modules/next": {
+      "version": "16.1.6",
+      "resolved": "https://registry.npmjs.org/next/-/next-16.1.6.tgz",
+      "integrity": "sha512-hkyRkcu5x/41KoqnROkfTm2pZVbKxvbZRuNvKXLRXxs3VfyO0WhY50TQS40EuKO9SW3rBj/sF3WbVwDACeMZyw==",
+      "license": "MIT",
+      "dependencies": {
+        "@next/env": "16.1.6",
+        "@swc/helpers": "0.5.15",
+        "baseline-browser-mapping": "^2.8.3",
+        "caniuse-lite": "^1.0.30001579",
+        "postcss": "8.4.31",
+        "styled-jsx": "5.1.6"
+      },
+      "bin": {
+        "next": "dist/bin/next"
+      },
+      "engines": {
+        "node": ">=20.9.0"
+      },
+      "optionalDependencies": {
+        "@next/swc-darwin-arm64": "16.1.6",
+        "@next/swc-darwin-x64": "16.1.6",
+        "@next/swc-linux-arm64-gnu": "16.1.6",
+        "@next/swc-linux-arm64-musl": "16.1.6",
+        "@next/swc-linux-x64-gnu": "16.1.6",
+        "@next/swc-linux-x64-musl": "16.1.6",
+        "@next/swc-win32-arm64-msvc": "16.1.6",
+        "@next/swc-win32-x64-msvc": "16.1.6",
+        "sharp": "^0.34.4"
+      },
+      "peerDependencies": {
+        "@opentelemetry/api": "^1.1.0",
+        "@playwright/test": "^1.51.1",
+        "babel-plugin-react-compiler": "*",
+        "react": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+        "react-dom": "^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0",
+        "sass": "^1.3.0"
+      },
+      "peerDependenciesMeta": {
+        "@opentelemetry/api": {
+          "optional": true
+        },
+        "@playwright/test": {
+          "optional": true
+        },
+        "babel-plugin-react-compiler": {
+          "optional": true
+        },
+        "sass": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/picocolors": {
+      "version": "1.1.1",
+      "resolved": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+      "integrity": "sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==",
+      "license": "ISC"
+    },
+    "node_modules/postcss": {
+      "version": "8.4.31",
+      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.4.31.tgz",
+      "integrity": "sha512-PS08Iboia9mts/2ygV3eLpY5ghnUcfLV/EXTOW1E2qYxJKGGBUtNjN76FYHnMs36RmARn41bC0AZmn+rR0OVpQ==",
+      "funding": [
+        {
+          "type": "opencollective",
+          "url": "https://opencollective.com/postcss/"
+        },
+        {
+          "type": "tidelift",
+          "url": "https://tidelift.com/funding/github/npm/postcss"
+        },
+        {
+          "type": "github",
+          "url": "https://github.com/sponsors/ai"
+        }
+      ],
+      "license": "MIT",
+      "dependencies": {
+        "nanoid": "^3.3.6",
+        "picocolors": "^1.0.0",
+        "source-map-js": "^1.0.2"
+      },
+      "engines": {
+        "node": "^10 || ^12 || >=14"
+      }
+    },
+    "node_modules/react": {
+      "version": "19.2.3",
+      "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+      "integrity": "sha512-Ku/hhYbVjOQnXDZFv2+RibmLFGwFdeeKHFcOTlrt7xplBnya5OGn/hIRDsqDiSUcfORsDC7MPxwork8jBwsIWA==",
+      "license": "MIT",
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "node_modules/react-dom": {
+      "version": "19.2.3",
+      "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+      "integrity": "sha512-yELu4WmLPw5Mr/lmeEpox5rw3RETacE++JgHqQzd2dg+YbJuat3jH4ingc+WPZhxaoFzdv9y33G+F7Nl5O0GBg==",
+      "license": "MIT",
+      "dependencies": {
+        "scheduler": "^0.27.0"
+      },
+      "peerDependencies": {
+        "react": "^19.2.3"
+      }
+    },
+    "node_modules/safer-buffer": {
+      "version": "2.1.2",
+      "resolved": "https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz",
+      "integrity": "sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==",
+      "license": "MIT"
+    },
+    "node_modules/scheduler": {
+      "version": "0.27.0",
+      "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+      "integrity": "sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==",
+      "license": "MIT"
+    },
+    "node_modules/semver": {
+      "version": "7.7.4",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
+      "license": "ISC",
+      "optional": true,
+      "bin": {
+        "semver": "bin/semver.js"
+      },
+      "engines": {
+        "node": ">=10"
+      }
+    },
+    "node_modules/seq-queue": {
+      "version": "0.0.5",
+      "resolved": "https://registry.npmjs.org/seq-queue/-/seq-queue-0.0.5.tgz",
+      "integrity": "sha512-hr3Wtp/GZIc/6DAGPDcV4/9WoZhjrkXsi5B/07QgX8tsdc6ilr7BFM6PM6rbdAX1kFSDYeZGLipIZZKyQP0O5Q=="
+    },
+    "node_modules/sharp": {
+      "version": "0.34.5",
+      "resolved": "https://registry.npmjs.org/sharp/-/sharp-0.34.5.tgz",
+      "integrity": "sha512-Ou9I5Ft9WNcCbXrU9cMgPBcCK8LiwLqcbywW3t4oDV37n1pzpuNLsYiAV8eODnjbtQlSDwZ2cUEeQz4E54Hltg==",
+      "hasInstallScript": true,
+      "license": "Apache-2.0",
+      "optional": true,
+      "dependencies": {
+        "@img/colour": "^1.0.0",
+        "detect-libc": "^2.1.2",
+        "semver": "^7.7.3"
+      },
+      "engines": {
+        "node": "^18.17.0 || ^20.3.0 || >=21.0.0"
+      },
+      "funding": {
+        "url": "https://opencollective.com/libvips"
+      },
+      "optionalDependencies": {
+        "@img/sharp-darwin-arm64": "0.34.5",
+        "@img/sharp-darwin-x64": "0.34.5",
+        "@img/sharp-libvips-darwin-arm64": "1.2.4",
+        "@img/sharp-libvips-darwin-x64": "1.2.4",
+        "@img/sharp-libvips-linux-arm": "1.2.4",
+        "@img/sharp-libvips-linux-arm64": "1.2.4",
+        "@img/sharp-libvips-linux-ppc64": "1.2.4",
+        "@img/sharp-libvips-linux-riscv64": "1.2.4",
+        "@img/sharp-libvips-linux-s390x": "1.2.4",
+        "@img/sharp-libvips-linux-x64": "1.2.4",
+        "@img/sharp-libvips-linuxmusl-arm64": "1.2.4",
+        "@img/sharp-libvips-linuxmusl-x64": "1.2.4",
+        "@img/sharp-linux-arm": "0.34.5",
+        "@img/sharp-linux-arm64": "0.34.5",
+        "@img/sharp-linux-ppc64": "0.34.5",
+        "@img/sharp-linux-riscv64": "0.34.5",
+        "@img/sharp-linux-s390x": "0.34.5",
+        "@img/sharp-linux-x64": "0.34.5",
+        "@img/sharp-linuxmusl-arm64": "0.34.5",
+        "@img/sharp-linuxmusl-x64": "0.34.5",
+        "@img/sharp-wasm32": "0.34.5",
+        "@img/sharp-win32-arm64": "0.34.5",
+        "@img/sharp-win32-ia32": "0.34.5",
+        "@img/sharp-win32-x64": "0.34.5"
+      }
+    },
+    "node_modules/source-map-js": {
+      "version": "1.2.1",
+      "resolved": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz",
+      "integrity": "sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==",
+      "license": "BSD-3-Clause",
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "node_modules/sql-escaper": {
+      "version": "1.3.1",
+      "resolved": "https://registry.npmjs.org/sql-escaper/-/sql-escaper-1.3.1.tgz",
+      "integrity": "sha512-GLMJGWKzrr7BS5E5+8Prix6RGfBd4UokKMxkPSg313X0TvUyjdJU3Xg7FAhhcba4dHnLy81t4YeHETKLGVsDow==",
+      "license": "MIT",
+      "engines": {
+        "bun": ">=1.0.0",
+        "deno": ">=2.0.0",
+        "node": ">=12.0.0"
+      },
+      "funding": {
+        "type": "github",
+        "url": "https://github.com/mysqljs/sql-escaper?sponsor=1"
+      }
+    },
+    "node_modules/styled-jsx": {
+      "version": "5.1.6",
+      "resolved": "https://registry.npmjs.org/styled-jsx/-/styled-jsx-5.1.6.tgz",
+      "integrity": "sha512-qSVyDTeMotdvQYoHWLNGwRFJHC+i+ZvdBRYosOFgC+Wg1vx4frN2/RG/NA7SYqqvKNLf39P2LSRA2pu6n0XYZA==",
+      "license": "MIT",
+      "dependencies": {
+        "client-only": "0.0.1"
+      },
+      "engines": {
+        "node": ">= 12.0.0"
+      },
+      "peerDependencies": {
+        "react": ">= 16.8.0 || 17.x.x || ^18.0.0-0 || ^19.0.0-0"
+      },
+      "peerDependenciesMeta": {
+        "@babel/core": {
+          "optional": true
+        },
+        "babel-plugin-macros": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/tslib": {
+      "version": "2.8.1",
+      "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.8.1.tgz",
+      "integrity": "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==",
+      "license": "0BSD"
+    },
+    "node_modules/typescript": {
+      "version": "5.9.3",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+      "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==",
+      "dev": true,
+      "license": "Apache-2.0",
+      "bin": {
+        "tsc": "bin/tsc",
+        "tsserver": "bin/tsserver"
+      },
+      "engines": {
+        "node": ">=14.17"
+      }
+    },
+    "node_modules/undici-types": {
+      "version": "6.21.0",
+      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz",
+      "integrity": "sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==",
+      "dev": true,
+      "license": "MIT"
+    }
+  }
+}
+
+
+//package.json
+{
+  "name": "njs-devices-monitor",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "biome check",
+    "format": "biome format --write"
+  },
+  "dependencies": {
+    "mysql2": "^3.17.0",
+    "next": "16.1.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.2.0",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "1.0.0",
+    "typescript": "^5"
+  }
+}
+
+
+//README.md
+# IoT DEVICES MONITOR
+
+//src/app/api/activity/all/route.ts
+import pool from "@/lib/db-pool";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function DELETE(_: NextRequest) {
+    await pool.query(
+        `DELETE * FROM Activities`
+    );
+    return NextResponse.json({ success: true });
+}
+
+//src/app/api/activity/route.ts
+import pool from "@/lib/db-pool";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function GET(req: NextRequest) {
+    try {
+
+        const deviceId = req.nextUrl.searchParams.get("deviceId");
+
+        const [activities] = await pool.query(
+            `SELECT a.start, a.end, 
+            -- Session time = (end-start)
+            CASE 
+                WHEN end IS NOT NULL THEN TIMEDIFF(end, start)
+                ELSE TIMEDIFF(NOW(), start)
+            END as sessionTime
+            FROM Activities a
+            WHERE a.deviceId = ?
+            ORDER BY a.end DESC`,
+            [deviceId]
+        )
+
+        return NextResponse.json(activities)
+
+    } catch(error) {
+        console.error(error);
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}
+
+//src/app/api/devices/replacements/all/route.ts
+import pool from "@/lib/db-pool";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function DELETE(_: NextRequest) {
+    try {
+        //  Drops only history or replacements
+        await pool.query(`
+            DELETE dir1 FROM DevicesInRooms dir1
+            LEFT JOIN (
+                SELECT deviceId, MAX(timestamp) as max_ts
+                FROM DevicesInRooms
+                GROUP BY deviceId
+            ) dir2 ON dir1.deviceId = dir2.deviceId AND dir1.timestamp = dir2.max_ts
+            WHERE dir2.max_ts IS NULL
+        `);
+
+        return NextResponse.json({ success: true });
+    } catch (error) {
+        console.error(error);
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}
+
+//src/app/api/devices/route.ts
+import pool from "@/lib/db-pool";
+import { DeviceInRoom } from "@/types/db-schema";
+import { randomUUID } from "crypto";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function GET(_: NextRequest) {
+    try {
+        const [devices] = await pool.query(
+            `SELECT d.*, a.source_ip, r.name AS roomName, r.id as roomId
+            FROM Devices d
+
+            -- Last activity --
+            LEFT JOIN (
+                SELECT deviceId, source_ip, start
+                FROM Activities
+                WHERE (deviceId, start) IN (
+                    SELECT deviceId, MAX(start)
+                    FROM Activities
+                    GROUP BY deviceId
+                )
+            ) a ON a.deviceId = d.id
+
+            -- Current room (newest by timestamp)
+            LEFT JOIN (
+                SELECT dir1.deviceId, r.name, r.id
+                FROM DevicesInRooms dir1
+                INNER JOIN Rooms r ON r.id = dir1.roomId
+                WHERE dir1.timestamp = (
+                    SELECT MAX(dir2.timestamp)
+                    FROM DevicesInRooms dir2
+                    WHERE dir2.deviceId = dir1.deviceId
+                )
+            ) r ON r.deviceId = d.id
+
+            ORDER BY d.online DESC, d.last_heartbeat DESC;`
+        )
+
+        return NextResponse.json(devices)
+
+    } catch (error) {
+        console.error(error)
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
+    }
+}
+
+export async function PUT(req: NextRequest) {
+    try {
+        const { deviceId, deviceName, roomId } = await req.json()
+
+        // UPDATE NAME
+        await pool.query(
+            `UPDATE Devices SET name = ? WHERE id = ?`,
+            [deviceName, deviceId]
+        )
+
+        // FIND DEVICE`s CURRENT ROOM
+        const [lastRooms]: any = await pool.query(
+            `SELECT * FROM DevicesInRooms 
+            WHERE deviceId = ? 
+            ORDER BY timestamp DESC 
+            LIMIT 1`,
+            [deviceId]
+        )
+
+        const lastRoom = lastRooms[0]
+
+        // IF THIS ROOM = NOTHING TO DO
+        if (lastRoom && lastRoom.roomId == roomId) {
+            return NextResponse.json({ success: true })
+        }
+
+        // NEW DEVICE-ROOM DB RECORD
+        await pool.query(
+            `INSERT INTO DevicesInRooms (id, deviceId, roomId, timestamp) 
+       VALUES (?, ?, ?, NOW())`,
+            [randomUUID(), deviceId, roomId]
+        )
+
+        return NextResponse.json({ success: true })
+    } catch (error) {
+        console.error(error)
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
+    }
+}
+
+//src/app/api/events/all/route.ts
+import pool from "@/lib/db-pool";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function DELETE(_ : NextRequest) {
+    await pool.query(
+        `DELETE FROM Events`
+    );
+    return NextResponse.json({ success: true });
+}
+
+//src/app/api/events/route.ts
+import pool from "@/lib/db-pool";
+import { randomUUID } from "crypto";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function POST(req: NextRequest) {
+    try {
+
+        const { deviceId, level, message } = await req.json();
+
+        await pool.query(
+            `INSERT INTO Events (id, deviceId, level, msg, timestamp) VALUES
+            (?, ?, ?, ?, NOW())`,
+            [randomUUID(), deviceId, level, message]
+        );
+
+        return NextResponse.json({ success: true });
+
+    } catch(error) {
+        console.error(error);
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}
+
+export async function GET(req: NextRequest) {
+    try{
+        const level = req.nextUrl.searchParams.get('level') // 'up' | 'down' | null
+        const time = req.nextUrl.searchParams.get('time')   // 'up' | 'down' | null
+
+        let orderBy = 'e.timestamp DESC, e.level ASC'
+
+        if (level === 'up') orderBy = 'e.level ASC'
+        else if (level === 'down') orderBy = 'e.level DESC'
+        else if (time === 'up') orderBy = 'e.timestamp ASC'
+        else if (time === 'down') orderBy = 'e.timestamp DESC'
+
+        const [events] = await pool.query(
+            `SELECT e.*, d.name as deviceName
+            FROM Events e
+            INNER JOIN Devices d on d.id = e.deviceId
+            order by ${orderBy}`
+        )
+
+
+        return NextResponse.json(events);
+
+    } catch(error) {
+        console.error(error);
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}
+
+export async function DELETE(req: NextRequest) {
+    try {
+
+        const eventId = req.nextUrl.searchParams.get('id')
+
+        await pool.query(
+            `DELETE FROM Events WHERE id = ?`, 
+            [eventId]
+        );
+
+        return NextResponse.json({ success: true });
+
+    } catch (error) {
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}
+
+//src/app/api/heartbeat/route.ts
+// app/api/heartbeat/route.ts
+import { NextRequest, NextResponse } from 'next/server'
+import pool from '@/lib/db-pool'
+import { randomUUID } from 'crypto'
+
+export async function POST(req: NextRequest) {
+    try {
+        const { deviceId, deviceType, sourceIp } = await req.json()
+
+        // 1. TRYING FIND DEVICE BY id ( Devices.id = deviceId from Request )
+        const [devices]: any = await pool.query(
+            'SELECT * FROM Devices WHERE id = ?',
+            [deviceId]
+        )
+
+        // 2.1. IF NEW DEVICE => SING UP
+        if (devices.length === 0) {
+            await pool.query(
+                `INSERT INTO Devices (id, typeid, name, online, last_heartbeat) VALUES 
+                (?, ?, "", true, NOW())`,
+                [deviceId, deviceType]
+            )
+        }
+        // 2.2. DEVICE EXISTED => SET ONLINE
+        else {
+            await pool.query(
+                'UPDATE Devices SET online = true, last_heartbeat = NOW() WHERE id = ?',
+                [deviceId]
+            )
+        }
+
+        // 3. CHECK LAST ACTIVITY (Activities.end = NULL => activity still open)
+        const [activities]: any = await pool.query(
+            `SELECT * FROM Activities 
+            WHERE deviceId = ? 
+            ORDER BY start DESC LIMIT 1`,
+            [deviceId]
+        )
+
+        // 3.1. NO ACTIVITY RECORDS or LAST ACTIVE CLOSED (end != NULL => create new Activity)
+        if (activities.length === 0 || activities[0].end) {
+            await pool.query(
+                `INSERT INTO Activities (id, deviceId, source_ip, start, end) VALUES 
+                (?, ?, ?, NOW(), NULL)`,
+                [randomUUID(), deviceId, sourceIp]
+            )
+        }
+
+        return NextResponse.json({ success: true })
+    } catch (error) {
+        console.error(error)
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 })
+    }
+}
+
+//src/app/api/rooms/replacements/[deviceId]/route.ts
+import pool from "@/lib/db-pool";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function GET(req: NextRequest, {params} : {params: {deviceId: string}}) {
+    try {
+
+        const { deviceId } = await params;
+
+        const [replacements] = await pool.query(
+            `SELECT dir.*, r.name as roomName
+            FROM DevicesInRooms dir
+            INNER JOIN Rooms r ON r.id = dir.roomId
+            WHERE deviceId = ?
+            ORDER BY dir.timestamp DESC`,
+            [deviceId]
+        )
+
+        return NextResponse.json(replacements);
+
+    } catch (error) {
+        console.log(error);
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}
+
+//src/app/api/rooms/route.ts
+import pool from "@/lib/db-pool";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function POST(req: NextRequest) {
+    try {
+
+        const { roomName } = await req.json();
+
+        await pool.query(
+            `INSERT INTO Rooms (name) VALUES (?)`,
+            [roomName]
+        );
+
+        return NextResponse.json({ success: true });
+
+    } catch (error) {
+        console.error(error);
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}
+
+export async function GET(_: NextRequest) {
+    try {
+
+        const [rooms] = await pool.query(
+            `SELECT * FROM Rooms`
+        );
+
+        return NextResponse.json(rooms);
+
+    } catch (error) {
+        console.error(error);
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}
+
+export async function PUT(req: NextRequest) {
+    const { rooms } = await req.json();
+
+    for (const { id, name } of rooms) {
+        await pool.query(
+            `UPDATE Rooms SET name = ? WHERE id = ?`,
+            [name, id]
+        );
+    }
+
+    return NextResponse.json({ success: true });
+}
+
+export async function DELETE(req: NextRequest) {
+    const roomId = req.nextUrl.searchParams.get("roomId");
+
+    await pool.query(
+        `DELETE FROM Rooms where id = ?`,
+        [roomId]
+    );
+
+    return NextResponse.json({ success: true });
+}
+
+//src/app/api/types/route.ts
+import pool from "@/lib/db-pool";
+import { NextRequest, NextResponse } from "next/server";
+
+export async function GET(_ : NextRequest) {
+    try {
+
+        const [types] = await pool.query(
+            `SELECT * FROM DeviceTypes`
+        )
+        return NextResponse.json(types);
+    } catch(error) {
+        console.error(error);
+        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    }
+}
+
+//src/app/layout.tsx
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import "./fonts.css";
+import Navigation from "@/components/navigation/module";
+import { PageProvider } from "@/contexts/pages-context";
+import { startHeartbeatMonitor } from "@/lib/heartbeat-monitor";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Devices Monitor App",
+  description: "Web-app for accounting and monitoring hardware devices",
+};
+
+// HEARTBEAT CHECKER
+startHeartbeatMonitor(5);
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        <PageProvider>
+
+          <Navigation/>
+          <main>
+            {children}
+          </main>
+
+        </PageProvider>
+        
+      </body>
+    </html>
+  );
+}
+
+
+//src/app/page.tsx
+"use client";
+import { useState } from "react";
+import "./style.css";
+import PrimaryHome from "@/components/primary-home/module";
+import { usePage } from "@/contexts/pages-context";
+import { PageContext } from "@/types/page-contexts";
+import PrimaryEvents from "@/components/primary-events/module";
+import PrimarySettings from "@/components/primary-settings/module";
+
+
+export default function Home() {
+  const {page, setPage} = usePage();
+  
+  return (
+    <div className="wrapper">
+
+      {page == PageContext.home && (<PrimaryHome/>)}
+      {page == PageContext.events && (<PrimaryEvents/>)}
+      {page == PageContext.control && (<PrimarySettings/>)}
+
+
+    </div>
+  );
+}
+
+
+//src/components/navigation/module.tsx
+"use client";
+import { usePage } from "@/contexts/pages-context";
+import "./style.css"
+import { PageContext } from "@/types/page-contexts";
+
+
+
+const Navigation = () => {
+    const { page, setPage } = usePage();
+
+    return (
+        <nav className="primary-navigation flex col al-center j-sa">
+            <a className="flex center" onClick={_ => {setPage(PageContext.home)}}>
+                <img src={'/icons/home.png'} />
+            </a>
+            <a className="flex center" onClick={_ => {setPage(PageContext.events)}}>
+                <img src={'/icons/list.png'} />
+            </a>
+            <a className="flex center" onClick={_ => {setPage(PageContext.control)}}>
+                <img src={'/icons/settings.png'} />
+            </a>
+        </nav>
+    )
+}
+
+export default Navigation;
+
+//src/components/primary-events/event-line/module.tsx
+"use client";
+import { Event } from "@/types/db-schema";
+import "./style.css";
+import { levelText } from "@/types/enums";
+import { useState } from "react";
+
+const EventLine = (props: Event) => {
+
+    const [maximized, setMaximized] = useState(false);
+
+    return (
+        <div className="event-line flex row al-start j-sb" onClick={_ => setMaximized(!maximized)}>
+
+            <label className={`status ${levelText[props.level].toLowerCase()}`}>[{levelText[props.level]}]</label>
+            <label className="device">{!props.deviceName || props.deviceName.length < 1 ? "-" : props.deviceName}</label>
+
+            {maximized ? (<textarea readOnly value={props.msg}></textarea>) : (<label className="msg">{props.msg}</label>)}
+            
+
+            <label className="datetime">{props.timestamp}</label>
+
+        </div>
+    )
+}
+
+export default EventLine;
+
+//src/components/primary-events/events-filter/module.tsx
+"use client";
+import { SetStateAction, useState } from "react";
+import "./style.css";
+import localFont from 'next/font/local'
+import { EventFilter } from "@/types/client-props";
+
+const nerdFont = localFont({
+    src: '../../../fonts/SymbolsNerdFont-Regular.ttf',
+    variable: '--nerd-symbols'
+})
+
+interface EventFilterProps{
+    filter: EventFilter;
+    setFilter: React.Dispatch<SetStateAction<EventFilter>>;
+}
+
+const EventsFilter = ({filter, setFilter} : EventFilterProps) => {
+
+    /*const [infoVisible, setInfoVisible] = useState(true);
+    const [warningVisible, setWarningVisible] = useState(true);
+    const [criticalVisible, setCriticalVisible] = useState(true);*/
+
+    return (
+        <div className="events-filter flex row al-center">
+
+            <div className="filter-variant flex col center" onClick={_=>setFilter((prev) => ({...prev, infoShown: !prev.infoShown}))}>
+                <label 
+                    className="header-label flex row j-sb"
+                    style={{border: `2px solid ${filter.infoShown ? "rgb(57, 251, 167)" : "transparent"}`}}>
+                        INFO<span className={nerdFont.variable}></span>
+                </label>
+            </div>
+
+            <div className="filter-variant flex col center" onClick={_=>setFilter((prev) => ({...prev, warningShown: !prev.warningShown}))}>
+                <label 
+                    className="header-label flex row j-sb"
+                    style={{border: `2px solid ${filter.warningShown ? "rgb(57, 251, 167)" : "transparent"}`}}>
+                        WARNING<span className={nerdFont.variable}></span>
+                </label>
+            </div>
+
+            <div className="filter-variant flex col center" onClick={_=>setFilter((prev) => ({...prev, criticalShown: !prev.criticalShown}))}>
+                <label 
+                    className="header-label flex row j-sb"
+                    style={{border: `2px solid ${filter.criticalShown ? "rgb(57, 251, 167)" : "transparent"}`}}>
+                        CRITICAL<span className={nerdFont.variable}>!!!</span>
+                </label>
+            </div>
+
+        </div>
+    )
+}
+
+export default EventsFilter;
+
+//src/components/primary-events/module.tsx
+"use client";
+import { EventLevel } from "@/types/enums";
+import EventLine from "./event-line/module";
+import EventsFilter from "./events-filter/module";
+import "./style.css";
+import { useEffect, useState } from "react";
+import { Event } from "@/types/db-schema";
+import { formatDateTime } from "@/lib/date-format";
+import { EventFilter, EventOrder } from "@/types/client-props";
+import { Truculenta } from "next/font/google";
+
+const PrimaryEvents = () => {
+
+    const [events, setEvents] = useState<Event[]>();
+    const [order, setOrder] = useState<EventOrder>({
+        level: null,
+        time: null
+    });
+    const [filter, setFilter] = useState<EventFilter>({
+        infoShown: true,
+        warningShown: true,
+        criticalShown: true
+    });
+
+    const UpdateEvents = async () => {
+        const params = new URLSearchParams()
+  
+        if (order.level === true) params.set('level', 'up')
+        else if (order.level === false) params.set('level', 'down')
+        else if (order.time === true) params.set('time', 'up')
+        else if (order.time === false) params.set('time', 'down')
+    
+        const url = `/api/events${params.toString() ? '?' + params.toString() : ''}`
+        
+        console.log(url);
+
+        await fetch(url, {
+            method: 'GET',
+            headers: { "Content-Type": "application/json" },
+            cache: 'no-store'
+        }).then(r => r.json())
+        .then(data => setEvents(data));
+    }
+
+    useEffect(() => {
+        UpdateEvents();
+        const interval = setInterval(UpdateEvents, 1000);
+        return () => clearInterval(interval);
+    }, [order])
+
+
+    return (
+        <>
+            <EventsFilter filter={filter} setFilter={setFilter}/>
+
+            <div className="events-table-header flex row al-center j-sb">
+                <label 
+                    className="level" 
+                    onClick={ _ => { setOrder( (prev) => (
+                        {time: null, level: prev.level === null ? true 
+                            : prev.level === true ? false 
+                            : null
+                        }
+                    ))}}>
+                    LEVEL {order.level === true ? "⇈" : order.level === false ? "⇊" : ""}
+                </label>
+                <label className="device">DEVICE</label>
+                <label className="msg">MESSAGE</label>
+                <label 
+                    className="time"
+                    onClick={_ => { setOrder( (prev) => (
+                        {level: null, time: prev.time === null ? true
+                            : prev.time === true ? false
+                            : null
+                        }
+                    ))}}>
+                    TIME MARK {order.time === true ? "⇈" : order.time === false ? "⇊" : ""}
+                </label>
+            </div>
+
+            <div className="events-container">
+
+                {events && events.length > 0 && events.map((event, i) => {
+                    
+                    const lvl = event.level as EventLevel
+                    let shown = true;
+
+                    if(lvl == EventLevel.info && !filter.infoShown) shown = false;
+                    else if(lvl == EventLevel.warning && !filter.warningShown) shown = false;
+                    else if(lvl == EventLevel.critical && !filter.criticalShown) shown = false;
+
+                    return shown && (<EventLine
+                        key={event.id}
+                        id={event.id}
+                        deviceId={event.deviceId}
+                        level={event.level as EventLevel}
+                        msg={event.msg}
+                        timestamp={formatDateTime(event.timestamp)}
+                        deviceName={event.deviceName}
+                        />)
+                })}
+
+            </div>
+        </>
+    )
+}
+
+export default PrimaryEvents;
+
+//src/components/primary-home/device-card/module.tsx
+import { SetStateAction } from "react";
+import "./style.css"
+import { Device } from "@/types/db-schema";
+
+interface DeviceCardProps{
+    headerText: string;
+    deviceType: string;
+    deviceIcon: string;
+    isOnline: boolean;
+    IP: string;
+    Location: string;
+    LastActivity: string;
+    shown: boolean;
+    onClick: () => void;
+}
+
+const DeviceCard = (props : DeviceCardProps) => {
+    return (
+        <div className="device-card flex col al-center" style={{display: props.shown ? "flex" : "none"}} onClick={props.onClick}>
+
+          <h4 className="card-header sansation-bold" style={{color: props.headerText === "Untitled" ? "#00000066" : "initial"}}>{props.headerText}</h4>
+          <div className="card-body flex row al-start">
+
+            <img className="icon flex col al-center" src={`/devices/${props.deviceIcon}`} />
+            <div className="info flex col al-start">
+              <div className="info-row online-row flex row j-sb">
+                <label className="sansation-bold">{props.isOnline ? "On" : "Off"}line</label>
+                <span style={{
+                    color: props.isOnline ? "green" : "gray"
+                }}>◉</span>
+              </div>
+              <div className="info-row flex row j-sb">
+                <label>IP:</label>
+                <span>{props.IP}</span>
+              </div>
+              <div className="info-row flex row j-sb">
+                <label>Room:</label>
+                <span>{props.Location}</span>
+              </div>
+              <div className="info-row active flex row al-center j-sb">
+                <label>Activ:</label>
+                <span>{props.isOnline ? "Now" : props.LastActivity}</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+    )
+}
+
+export default DeviceCard;
+
+//src/components/primary-home/device-popup/module.tsx
+import { Activity, Device, Room } from "@/types/db-schema";
+import "./style.css";
+import { useEffect, useState } from "react";
+import { DeviceType, DeviceTypeIconName } from "@/types/enums";
+import { formatDateTime, formatTimeToHMS } from "@/lib/date-format";
+
+interface DevicePopUpProps{
+    device: Device;
+    rooms: Room[];
+    onClose: () => void;
+}
+
+const DevicePopUp = (props: DevicePopUpProps) => {
+
+    const [roomId, setRoomId] = useState<number | undefined>(undefined);
+    const [deviceName, setDeviceName] = useState<string>("");
+
+    const [activities, setActivities] = useState<Activity[]>();
+
+    const fetchActivities = async () => {
+        await fetch(`/api/activity?deviceId=${props.device.id}`, {
+            method: "GET"
+        })
+        .then(r => r.json())
+        .then(data => setActivities(data));
+    }
+
+    useEffect(() => {
+        setDeviceName(props.device.name);
+        setRoomId(props.device.roomId ?? undefined);
+        fetchActivities();
+    }, [props.device.id]);
+
+
+    const submitChanges = async () => {
+        await fetch('/api/devices', {
+            method: "PUT",
+            body: JSON.stringify({
+                deviceId: props.device.id,
+                deviceName: deviceName,
+                roomId: (!roomId || roomId < 0) ? null : roomId
+            })
+        })
+    }
+
+
+    return (
+        <div className="device-pop-up">
+            
+            <button className="close" onClick={props.onClose}>✖</button>
+
+            <div className="icon-status flex row j-sb al-start">
+                <img src={`/devices/${DeviceTypeIconName[props.device.typeid as DeviceType]}`}/>
+
+                <div className="inf flex col al-start">
+                    <label style={{color: props.device.name.length > 0 ? "inherit" : "#ffffff77"}}>{props.device.name.length > 0 ? props.device.name : "Untitled"}</label>
+                    <label>{props.device.online ? "Online" : "Offline"}</label>
+                    <label>IP: {props.device.source_ip ?? "null"}</label>
+                    <label>Assigned room: {props.device.roomName ?? "-"}</label>
+                    <label className="id" style={{justifySelf: "flex-end"}}>id: {props.device.id}</label>
+                </div>
+                
+            </div>
+
+            <div className="settings flex col al-start j-start">
+
+                <div className="conf-row flex row al-center j-sb">
+                    <label>Name</label>
+                    <input type="text" value={deviceName} placeholder={props.device.name} onChange={(e) => setDeviceName(e.target.value)}/>
+                </div>
+
+                <div className="conf-row flex row al-center j-sb">
+                    <label>Room assign</label>
+                    <select value={roomId} onChange={e => setRoomId(Number(e.target.value))}>
+                        <option value={-1}>No room assigned</option>
+                        {props.rooms.map((room, i) => (
+                            <option key={room.id} value={room.id}>{room.name}</option>
+                        ))}
+                    </select>
+                </div>
+
+                <button className="ok" onClick={submitChanges}>Ok</button>
+
+            </div>
+
+            <div className="activity-history flex col al-center j-start">
+                
+                {activities && activities.length > 0 && activities.map((a, i) => (
+                    <div className="history-row flex row al-center j-sb" key={i}>
+                        <label>{formatDateTime(a.start)} - {formatDateTime(a.end)}</label>
+                        <label>{formatTimeToHMS(a.sessionTime!)}</label>
+                    </div>
+                ))}
+
+            </div>
+
+        </div>
+    )
+}
+
+export default DevicePopUp;
+
+//src/components/primary-home/home-filter/module.tsx
+"use client";
+import React, { SetStateAction, useEffect, useRef, useState } from "react";
+import "./style.css";
+import localFont from 'next/font/local'
+import { DeviceFilter } from "@/types/client-props";
+import { DeviceType, Room } from "@/types/db-schema";
+
+const nerdFont = localFont({
+    src: '../../../fonts/SymbolsNerdFont-Regular.ttf',
+    variable: '--nerd-symbols'
+})
+
+interface HomeFilterProps {
+    rooms: Room[];
+    types: DeviceType[];
+    filter: DeviceFilter;
+    setFilter: React.Dispatch<SetStateAction<DeviceFilter>>
+}
+
+const HomeFilter = (props: HomeFilterProps) => {
+
+    const [deviceTypePopUpVisible, setDeviceTypePopUpVisible] = useState(false);
+    const roomSelectRef = useRef<HTMLSelectElement>(null);
+
+    const toggleType = (id: number) => {
+        props.setFilter(prev => {
+            const isCurrentlyChecked = prev.shownTypes.includes(id)
+            if (isCurrentlyChecked) {
+            // Убираем
+            return { ...prev, shownTypes: prev.shownTypes.filter(x => x !== id) }
+            } else {
+            // Добавляем
+            return { ...prev, shownTypes: [...prev.shownTypes, id] }
+            }
+        })
+    }
+
+
+    return (
+        <div className="devices-filter flex row al-center">
+
+            <div className="filter-variant flex col center">
+                <label className="header-label flex row j-sb" onClick={_ => { setDeviceTypePopUpVisible(!deviceTypePopUpVisible) }}>Device type <span className={nerdFont.variable}></span></label>
+                {deviceTypePopUpVisible && (
+                    <div className="filter-pop-up">
+                        {props.types && props.types.map((t,i) => (
+                            <div className="filter-row" key={i}>
+                                <input 
+                                    type="checkbox" 
+                                    checked={props.filter.shownTypes.includes(t.id)}
+                                    onChange={() => toggleType(t.id)}
+                                />
+                                <label>{t.name}</label>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+
+            <div 
+                className="filter-variant flex col center" 
+                onClick={_=>{props.setFilter(prev => ({...prev, onlineShown: !prev.onlineShown}))}}>
+                <label 
+                    className="header-label flex row j-sb"
+                    style={{border: `2px solid ${props.filter.onlineShown ? "rgb(57, 251, 167)" : "transparent"}`}}>
+                        Online<span className={nerdFont.variable}></span>
+                </label>
+            </div>
+
+            <div 
+                className="filter-variant flex col center" 
+                onClick={_=>{props.setFilter(prev => ({...prev, offlineShown: !prev.offlineShown}))}}>
+                <label 
+                    className="header-label flex row j-sb"
+                    style={{border: `2px solid ${props.filter.offlineShown ? "rgb(57, 251, 167)" : "transparent"}`}}>
+                        Offline<span className={nerdFont.variable}></span>
+                </label>
+            </div>
+
+            <div className="room-label filter-variant flex col center" onClick={_=>{roomSelectRef.current?.click()}}>
+                <label className="header-label flex row j-sb" onClick={() => {
+
+                    roomSelectRef.current?.style.left == "110%" ?  
+                        roomSelectRef.current?.style.setProperty("left", "0") :
+                        roomSelectRef.current?.style.setProperty("left", "110%");
+                }}>
+                    Room<span className={nerdFont.variable}></span>
+                </label>
+                <select className="room-select" ref={roomSelectRef} value={props.filter.roomId ?? -1} onChange={e => props.setFilter((prev) => ({...prev, roomId: Number(e.target.value) == -1 ? null : Number(e.target.value)}))}>
+                    <option value={-1}>All</option>
+                    {props.rooms.map((r, i) => (
+                        <option key={i} value={r.id}>{r.name}</option>
+                    ))}
+                </select>
+            </div>
+
+        </div>
+    )
+}
+
+export default HomeFilter;
+
+//src/components/primary-home/module.tsx
+import { useEffect, useState } from "react";
+import DeviceCard from "./device-card/module";
+import HomeFilter from "./home-filter/module";
+import "./style.css";
+import { Device, Room } from "@/types/db-schema";
+import { DeviceType, DeviceTypeIconName, DeviceTypeName } from "@/types/enums";
+import { DeviceType as DeviceTypeDb } from "@/types/db-schema";
+import { formatDateTime } from "@/lib/date-format";
+import { DeviceFilter } from "@/types/client-props";
+import DevicePopUp from "./device-popup/module";
+import ReplacementPanel from "./replacement-panel/module";
+
+const PrimaryHome = () => {
+
+    const [devices, setDevices] = useState<Device[]>();
+    const [rooms, setRooms] = useState<Room[]>();
+    const [types, setTypes] = useState<DeviceTypeDb[]>();
+
+    const [selectedDevice, setSelectedDevice] = useState<Device | undefined>(undefined);
+    const [replaementsVisible, setReplacementsVisible] = useState(false);
+
+    const [filter, setFilter] = useState<DeviceFilter>({
+        onlineShown: true,
+        offlineShown: true,
+        roomId: null,
+        shownTypes: []
+    })
+
+    const UpdateDevices = async () => {
+        fetch('/api/devices', {
+            method: 'GET',
+            headers: { "Content-Type": "application/json" },
+            cache: 'no-store'
+        })
+        .then(r => r.json())
+        .then(data => setDevices(data))
+    }
+    const FetchRooms = async () => {
+        fetch('/api/rooms', {
+            method: "GET",
+            headers: { "Content-Type": "application/json" }
+        })
+        .then(r => r.json())
+        .then(data => setRooms(data))
+    }
+    const fetchTypes = async () => {
+        const res = await fetch(`/api/types`, { method: "GET" })
+        const data = await res.json()
+        setTypes(data)
+        setFilter(prev => ({ ...prev, shownTypes: data.map((t: DeviceTypeDb) => t.id) }))
+    }
+
+    //  On component mount
+    useEffect(() => {
+        //  Data load
+        UpdateDevices();
+        FetchRooms();
+        fetchTypes();
+
+        // GET /api/devices every 1s
+        const interval = setInterval(UpdateDevices, 1000)
+        //  On demount
+        return () => clearInterval(interval)
+    }, []);
+
+    return (
+        <>
+            {rooms && types && (
+                <HomeFilter filter={filter} setFilter={setFilter} rooms={rooms} types={types} />
+            )}
+
+            {rooms && rooms.length > 0 && selectedDevice && (
+                <DevicePopUp
+                    device={selectedDevice}
+                    rooms={rooms!}
+                    onClose={() => setSelectedDevice(undefined)}
+                />
+            )}
+            {selectedDevice && replaementsVisible && (
+                <ReplacementPanel
+                    deviceId={selectedDevice.id}
+                    setShown={setReplacementsVisible}
+                    />
+            )}
+
+            <div className="devices-container flex row j-sa al-start">
+
+                {devices && devices.length > 0 && devices.map((d, i) => (
+                    <DeviceCard
+                        shown={
+                            (d.online && filter.onlineShown || !d.online && filter.offlineShown) && 
+                            (d.roomId == filter.roomId || filter.roomId == null) &&
+                            filter.shownTypes.includes(d.typeid)
+                        }
+                        headerText={d.name.length > 0 ? d.name : "Untitled"}
+                        deviceType={DeviceTypeName[d.typeid as DeviceType]}
+                        deviceIcon={DeviceTypeIconName[d.typeid as DeviceType]}
+                        isOnline={d.online}
+                        IP={d.source_ip ?? "null"}
+                        Location={d.roomName ?? "-"}
+                        LastActivity={formatDateTime(d.last_heartbeat)}
+                        key={d.id}
+                        onClick={() => { setSelectedDevice(d); setReplacementsVisible(true); }}
+                    />
+                ))}
+
+            </div>
+        </>
+    )
+}
+
+export default PrimaryHome;
+
+//src/components/primary-home/replacement-panel/module.tsx
+import React, { SetStateAction, useEffect, useState } from "react";
+import "./style.css";
+import { DeviceInRoom } from "@/types/db-schema";
+import { formatDateTime } from "@/lib/date-format";
+
+export interface ReplacementPanelProps {
+    setShown: React.Dispatch<SetStateAction<boolean>>;
+    deviceId: string;
+}
+
+const ReplacementPanel = (props: ReplacementPanelProps) => {
+
+    const [replacements, setReplacements] = useState<DeviceInRoom[]>();
+
+    const fetchData = async () => {
+        await fetch(`/api/rooms/replacements/${props.deviceId}`, {method: "GET"})
+        .then(r => r.json())
+        .then(data => setReplacements(data));
+    }
+
+    useEffect(() => {
+        fetchData();
+    }, [props.deviceId]);
+
+    return (
+        <div className="replacements">
+            <button className="close" onClick={() => props.setShown(false)}>✖</button>
+
+            <h2>Replacements story</h2>
+
+            <div className="history flex col al-center j-start">
+
+                {replacements && replacements.length > 0 && replacements.map((r, i) => (
+                    <div className="history-row flex row al-center j-sb">
+                        <label>{formatDateTime(r.timestamp)}</label>
+                        <label>{r.roomName}</label>
+                    </div>
+                ))}
+
+            </div>
+
+        </div>
+    )
+}
+export default ReplacementPanel;
+
+//src/components/primary-settings/module.tsx
+"use client";
+import { useEffect, useState } from "react";
+import "./style.css";
+import { Room } from "@/types/db-schema";
+
+const PrimarySettings = () => {
+
+    const [rooms, setRooms] = useState<Room[]>();
+    const [editedRooms, setEditedRooms] = useState<Record<string, string>>({});
+    const [newRoomName, setNewRoomName] = useState("");
+    const [toastText, setToastText] = useState("");
+    const [toastOpacity, setToastOpacity] = useState(0.0);
+
+    const FetchRooms = async () => {
+        const res = await fetch('/api/rooms', {
+            method: "GET",
+            headers: { "Content-Type": "application/json" }
+        });
+        
+        const data = await res.json() as Room[];
+        
+        setRooms(data);
+        
+        const initialEdited = data.reduce((acc, r) => {
+            acc[r.id] = r.name;
+            return acc;
+        }, {} as Record<string, string>);
+        
+        setEditedRooms(initialEdited);
+    };
+
+    useEffect(() => {
+        FetchRooms();
+    }, []);
+
+    const handleNameChange = (id: number, name: string) => {
+        setEditedRooms(prev => ({ ...prev, [id]: name }));
+    };
+
+    const handleSave = async () => {
+        if(!rooms) return;
+
+        if(!window.confirm("Are you sure want to save all changes in room names?"))
+            return;
+
+        const updates = rooms.map(r => ({
+            id: r.id,
+            name: editedRooms[r.id]
+        }));
+
+        await fetch('/api/rooms', {
+            method: 'PUT',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ rooms: updates })
+        });
+
+        FetchRooms();
+        PopToast("All changes saved in DB");
+    };
+
+    const handleDelete = async (id: number) => {
+        if(!window.confirm("Are you sure want to delete this room?"))
+            return;
+
+        await fetch(`/api/rooms?roomId=${id}`, {
+            method: "DELETE"
+        });
+
+        FetchRooms();
+        PopToast("Room removed from DB");
+    }
+
+    const handleAddNewRoom = async () => {
+        await fetch(`/api/rooms`, {
+            method: "POST",
+            body: JSON.stringify({roomName: newRoomName})
+        });
+        setNewRoomName("");
+        FetchRooms();
+        PopToast("Room added");
+    }
+
+    const PopToast = (text: string) => {
+        setToastText(text);
+
+        const fadeIn = setTimeout(() => {
+            setToastOpacity(1);
+            const fadeOut = setTimeout(() => {
+                setToastOpacity(0);
+            }, 1000);
+        }, 10);
+    }
+
+    return (
+        <>
+            <div className="settings-wrapper flex row j-sb al-start">
+
+
+                    <div className="toast-box" style={{opacity: toastOpacity}}>
+                        <label>{toastText}</label>
+                    </div>
+
+
+                <div className="clear-box flex">
+                    <div className="settings-button" onClick={async () => {await fetch('/api/events/all', {method: "DELETE"}); PopToast("All events log are cleared!")}}>
+                        <img src={"/icons/log.png"} />
+                        <label>Clear all event logs</label>
+                    </div>
+                    <div className="settings-button" onClick={async () => {await fetch('/api/activity/all', {method: "DELETE"}); PopToast("All activity data was cleared!")}}>
+                        <img src={"/icons/connection.png"} />
+                        <label>Clear all activity log</label>
+                    </div>
+                    <div className="settings-button">
+                        <img src={"/icons/motion.png"} />
+                        <label>Clear devices replacements</label>
+                    </div>
+                </div>
+
+                <div className="rooms-box flex col">
+                    <h2>ROOMS</h2>
+                    <button className="save-changes-btn" onClick={handleSave}>Save</button>
+                    <div className="existed-rooms flex col al-center j-start">
+                        {rooms && rooms.map((r, i) => (
+
+                            <div className="room-row flex row al-center" key={r.id}>
+                                <input 
+                                    type="text" 
+                                    value={editedRooms[r.id] || ''} 
+                                    onChange={e => handleNameChange(Number(r.id), e.target.value)}
+                                />
+                                <button onClick={() => handleDelete(r.id)}>
+                                    <img src={"/icons/trash.png"}/>
+                                </button>
+                            </div>
+
+                        ))}
+                        
+                    </div>
+                    <div className="add-row flex row al-center j-sb">
+                        <label>New room name:</label>
+                        <input type="text" value={newRoomName} onChange={e => setNewRoomName(e.target.value)}/>
+                        <button onClick={handleAddNewRoom}>Add</button>
+                    </div>
+                </div>
+
+                
+            </div>
+        </>
+    )
+}
+
+export default PrimarySettings;
+
+//src/contexts/pages-context.tsx
+'use client'
+
+import { PageContext } from '@/types/page-contexts'
+import { createContext, useState, useContext } from 'react'
+
+type PageContextType = {
+  page: PageContext
+  setPage: (page: PageContext) => void
+}
+
+const Ctx = createContext<PageContextType | null>(null)
+
+export function PageProvider({ children }: { children: React.ReactNode }) {
+  const [page, setPage] = useState(PageContext.home)
+  return <Ctx.Provider value={{ page, setPage }}>{children}</Ctx.Provider>
+}
+
+export const usePage = () => {
+  const ctx = useContext(Ctx)
+  if (!ctx) throw new Error('usePage must be used within PageProvider')
+  return ctx
+}
+
+//src/lib/date-format.ts
+export function formatDateTime(date: Date | string): string {
+  const d = typeof date === 'string' ? new Date(date) : date
+  
+  const day = String(d.getDate()).padStart(2, '0')
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const year = d.getFullYear()
+  
+  const hours = String(d.getHours()).padStart(2, '0')
+  const minutes = String(d.getMinutes()).padStart(2, '0')
+  const seconds = String(d.getSeconds()).padStart(2, '0')
+  
+  return `${day}.${month}.${year} ${hours}:${minutes}:${seconds}`
+}
+
+export function formatTimeToHMS(timeString: string) : string {
+  const parts = timeString.split(':');
+
+  console.log(JSON.stringify(parts));
+
+  return `${parts[0]}h ${parts[1]}m ${parts[2]}s`;
+}
+
+//src/lib/db-pool.ts
+// lib/db.ts
+import mysql from 'mysql2/promise'
+
+const pool = mysql.createPool({
+  host: process.env.DB_HOST ?? 'localhost',
+  port: parseInt(process.env.DB_PORT ?? '3306'),
+  user: process.env.DB_USER!,
+  password: process.env.DB_PASSWORD!,
+  database: process.env.DB_NAME!,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
+})
+
+export default pool;
+
+//src/lib/heartbeat-monitor.ts
+import pool from '@/lib/db-pool'
+
+// Doubles protection
+const globalForMonitor = globalThis as unknown as {
+    heartbeatMonitor?: { started: boolean }
+}
+
+if (!globalForMonitor.heartbeatMonitor) {
+    globalForMonitor.heartbeatMonitor = { started: false }
+}
+
+export function startHeartbeatMonitor(checkInterval : number) {
+    if (globalForMonitor.heartbeatMonitor!.started) return
+    globalForMonitor.heartbeatMonitor!.started = true
+
+    //const checkInterval = 30;
+    console.log(` Heartbeat monitor started (checks every ${checkInterval}s)`)
+
+
+
+    const check = async () => {
+        try {
+            // Find no heartbeat devices > 30 sec
+            const [devices]: any = await pool.query(
+                `SELECT id FROM Devices 
+                WHERE last_heartbeat < NOW() - INTERVAL ${checkInterval} SECOND`
+            )
+
+            if (devices.length === 0) return
+
+            // 1. Makes online=false
+            await pool.query(
+                'UPDATE Devices SET online = false WHERE id IN (?)',
+                [devices.map((d: any) => d.id)]
+            )
+
+            // 2. Close activity
+            await pool.query(
+                `UPDATE Activities 
+         SET end = NOW() 
+         WHERE deviceId IN (?) AND end IS NULL`,
+                [devices.map((d: any) => d.id)]
+            )
+
+            console.log(` Offline devices: ${devices.length}`)
+        } catch (e) {
+            console.error('Monitor error:', e)
+        }
+    }
+
+    // First run and interval
+    check()
+    setInterval(check, checkInterval * 1000)
+}
+
+//src/types/client-props.ts
+export interface DeviceFilter{
+    onlineShown: boolean;
+    offlineShown: boolean;
+    roomId: number | null;
+    shownTypes: number[];
+}
+
+export interface EventOrder{
+    level: boolean | null;
+    time: boolean | null;
+}
+
+export interface EventFilter{
+    infoShown: boolean;
+    warningShown: boolean;
+    criticalShown: boolean;
+}
+
+//src/types/db-schema.ts
+import { EventLevel, UserRole } from "./enums";
+
+
+export interface Event {
+    id: string;
+    deviceId: string;
+    level: EventLevel;
+    msg: string;
+    timestamp: string;
+
+    deviceName: string | null;
+}
+
+export interface Activity {
+    id: string;
+    deviceId: string;
+    source_ip: string;
+    start: string;
+    end: string;
+
+    sessionTime: string | null;
+}
+
+export interface User {
+    id: number;
+    username: string;
+    password: string;
+    role: UserRole;
+}
+
+export interface Device {
+    id: string;
+    typeid: number;
+    name: string;
+    online: boolean;
+    last_heartbeat: string;
+
+    //  ~ Optional fields (used for extended DB requests)
+    source_ip: string | null;
+    roomName: string | null;
+    roomId: number | null;
+}
+
+export interface DeviceType{
+    id: number;
+    name: string;
+}
+
+export interface Room{
+    id: number;
+    name: string;
+}
+
+export interface DeviceInRoom{
+    id: string;
+    deviceId: string;
+    roomId: number;
+    timestamp: string;
+    
+    roomName: string | null;
+}
+
+//src/types/enums.ts
+export enum EventLevel {
+    info,
+    warning,
+    critical
+}
+export const levelText: Record<EventLevel, string> = {
+  [EventLevel.info]: 'INFO',
+  [EventLevel.warning]: 'WARNING',
+  [EventLevel.critical]: 'CRITICAL'
+}
+
+export enum UserRole {
+    admin,
+    viewer
+}
+
+export enum DeviceType{
+    pc = 1,
+    mobile = 2,
+    router = 3,
+    lamp = 4,
+    light_sensor = 5,
+    motion_sensor = 6,
+    smoke_sensor = 7,
+    water_sensor = 8
+}
+export const DeviceTypeIconName: Record<DeviceType, string> = {
+    [DeviceType.pc]: 'pc.png',
+    [DeviceType.mobile]: 'mobile.png',
+    [DeviceType.router]: 'router.png',
+    [DeviceType.lamp]: 'lamp.png',
+    [DeviceType.light_sensor]: 'light-sensor.png',
+    [DeviceType.motion_sensor]: 'motion-sensor.png',
+    [DeviceType.smoke_sensor]: 'smoke-sensor.png',
+    [DeviceType.water_sensor]: 'water-sensor.png'
+}
+export const DeviceTypeName: Record<DeviceType, string> = {
+    [DeviceType.pc]: 'PC',
+    [DeviceType.mobile]: 'Mobile',
+    [DeviceType.router]: 'Router',
+    [DeviceType.lamp]: 'Lamp',
+    [DeviceType.light_sensor]: 'Light sensor',
+    [DeviceType.motion_sensor]: 'Motion sensor',
+    [DeviceType.smoke_sensor]: 'Smoke sensor',
+    [DeviceType.water_sensor]: 'Water sensor'
+}
+
+//src/types/page-contexts.ts
+export enum PageContext{
+    home,
+    events,
+    control
+}
+
+//tsconfig.json
+{
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "**/*.mts"
+  ],
+  "exclude": ["node_modules"]
+}
+
+

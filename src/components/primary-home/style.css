@@ -1,0 +1,7 @@
+.devices-container{
+    height: max-content;
+    max-height: calc(100% - 50px);
+    flex-wrap: wrap;
+    padding-right: 10px;
+    overflow-y: scroll;
+}

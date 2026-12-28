@@ -1,0 +1,40 @@
+.event-line{
+    /*margin: 0 5px;*/
+    padding: 3px 10px;
+    padding-left: 25px;
+    color: white;
+    width: 100%;
+
+    & > label{ padding-left: 15px; }
+
+    .status     { width: 10%; font-weight: bold; }
+    .device     { width: 10%; font-style: italic; }
+    .msg        { width: 70%; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+    .datetime   { width: 10%; }
+
+    .warning{ color: orange; }
+    .info{ color: silver; }
+    .critical{ color: red; }
+
+    textarea{
+        width: 70%;
+        height: 100px;
+        border-radius: 10px;
+        padding: 5px;
+        background-color: rgba(22, 114, 150, 0.215);
+        color: white;
+        border: none;
+        resize: none;
+        overflow-y: scroll;
+        max-height: 100px;
+    }
+
+    &:hover{
+        border: 1px solid silver;
+        border-radius: 15px;
+        padding: 3px 10px;
+        cursor: pointer;
+
+        & *{ cursor: pointer; }
+    }
+}
