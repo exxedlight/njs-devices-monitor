@@ -8,7 +8,12 @@ _~ A web application for real-time tracking, management, and monitoring of IoT h
 - **Database:** MySQL (mysql2)
 - **Tooling:** Biome (Linter/Formatter)
 
-[Video](./_demo/videorecord-20260215-065235.325.mp4)
+![Img1](./_demo/img1.png)
+![Img1](./_demo/img2.png)
+![Img1](./_demo/img3.png)
+
+
+**Video preview:** [DEMO VIDEO](./_demo/vid.mp4)
 
 ## Key Features
 - **Real-Time Monitoring:** Tracks device online/offline status using a custom server-side heartbeat mechanism.
